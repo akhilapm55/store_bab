@@ -1,0 +1,245 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Featured Product Section
+  Pulls dynamic product settings, image, swatches, custom title, and checkout.
+{%- endcomment -%}
+
+{%- assign product = all_products[section.settings.featured_product] -%}
+
+<section class="featured-product-section" id="FeaturedProduct-{{ section.id }}" style="background-color: {{ section.settings.bg_color | default: '#ffffff' }};">
+  <div class="container">
+    <div class="featured-product-grid">
+      
+      <!-- Product Images (Left side) -->
+      <div class="product-gallery zoom-image-container">
+        {%- if product != blank -%}
+          <div class="product-image-wrapper">
+            <img src="{{ product.featured_image | image_url: width: 1000 }}"
+                 alt="{{ product.title | escape }}"
+                 class="main-product-image rounded-md shadow-sm"
+                 width="800"
+                 height="1000"
+                 loading="lazy" />
+          </div>
+        {%- else -%}
+          <!-- Placeholder fashion visual -->
+          <div class="product-image-placeholder rounded-md">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1000&auto=format&fit=crop"
+                 alt="Placeholder premium clothing"
+                 class="main-product-image rounded-md object-cover" />
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Details (Right side) -->
+      <div class="product-details flex flex-col justify-center">
+        
+        <span class="product-badge font-sans text-xs text-neutral-500 uppercase tracking-widest mb-4">
+          {{ section.settings.badge_text | default: 'SEASON EXCLUSIVE' }}
+        </span>
+
+        <h2 class="product-title font-serif text-3xl md:text-5xl text-black mb-4 uppercase tracking-wide">
+          {%- if product != blank -%}{{ product.title }}{%- else -%}{{ section.settings.fallback_title | default: 'L'ART DE VIVRE SILK TRENCH' }}{%- endif -%}
+        </h2>
+
+        <div class="product-price-wrapper font-sans text-lg text-neutral-800 mb-6 font-light">
+          {%- if product != blank -%}
+            <span class="price-amount">{{ product.price | money }}</span>
+            {%- if product.compare_at_price > product.price -%}
+              <span class="price-compare line-through text-neutral-400 ml-3">{{ product.compare_at_price | money }}</span>
+            {%- endif -%}
+          {%- else -%}
+            <span class="price-amount">₹42,500</span>
+          {%- endif -%}
+        </div>
+
+        <div class="product-description font-sans text-xs md:text-sm text-neutral-600 leading-relaxed mb-8">
+          {%- if product != blank -%}
+            {{ product.description | truncatewords: 30 }}
+          {%- else -%}
+            {{ section.settings.fallback_description | default: 'Crafted from fluid lightweight Italian satin-finish silk. This unstructured silhouette features an elegant drape, custom double-breasted beige horn buttons, and functional side welt pockets. Designed for fluid movement.' }}
+          {%- endif -%}
+        </div>
+
+        <!-- Size & Color Selection Simulation -->
+        <div class="product-variants-simulation mb-8">
+          <div class="variant-item mb-4">
+            <span class="variant-label text-xs uppercase tracking-wider text-black font-medium block mb-2">Color: <span class="variant-selected text-neutral-500">Alabaster Beige</span></span>
+            <div class="variant-options flex space-x-3">
+              <span class="swatch rounded-full border border-black p-0.5 cursor-pointer">
+                <span class="swatch-color block w-4 h-4 rounded-full" style="background-color: #E8DCC4;"></span>
+              </span>
+              <span class="swatch rounded-full border border-transparent p-0.5 cursor-pointer hover:border-neutral-300">
+                <span class="swatch-color block w-4 h-4 rounded-full" style="background-color: #1a1a1a;"></span>
+              </span>
+              <span class="swatch rounded-full border border-transparent p-0.5 cursor-pointer hover:border-neutral-300">
+                <span class="swatch-color block w-4 h-4 rounded-full" style="background-color: #FAF9F6;"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="variant-item">
+            <span class="variant-label text-xs uppercase tracking-wider text-black font-medium block mb-2">Size</span>
+            <div class="variant-options flex space-x-2">
+              <span class="size-box border border-black text-black px-3 py-1.5 text-xs font-medium cursor-pointer rounded">S</span>
+              <span class="size-box border border-neutral-200 text-neutral-400 px-3 py-1.5 text-xs font-light cursor-pointer rounded hover:border-black hover:text-black">M</span>
+              <span class="size-box border border-neutral-200 text-neutral-400 px-3 py-1.5 text-xs font-light cursor-pointer rounded hover:border-black hover:text-black">L</span>
+              <span class="size-box border border-neutral-200 text-neutral-400 px-3 py-1.5 text-xs font-light cursor-pointer rounded hover:border-black hover:text-black">XL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout Buttons -->
+        <div class="product-actions flex space-x-4">
+          {%- if product != blank -%}
+            <form method="post" action="/cart/add" class="product-form flex w-full">
+              <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+              <button type="submit" class="btn btn-primary button button-primary flex-1">
+                {{ section.settings.button_text | default: 'ADD TO CART' }}
+              </button>
+            </form>
+          {%- else -%}
+            <a href="/cart" class="btn btn-primary button button-primary flex-1">
+              {{ section.settings.button_text | default: 'ADD TO CART' }}
+            </a>
+          {%- endif -%}
+          <a href="#" class="btn btn-secondary button button-secondary" aria-label="Add to Wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% style %}
+  .featured-product-section {
+    padding: 120px 0;
+  }
+  .featured-product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .product-gallery {
+    width: 100%;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+  }
+  .product-image-wrapper {
+    position: relative;
+    padding-top: 125%; /* 4:5 aspect ratio */
+    width: 100%;
+  }
+  .product-image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .product-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background-color: #eee;
+    overflow: hidden;
+  }
+  .product-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .product-badge {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+  .product-price-wrapper {
+    border-bottom: 1px solid var(--color-accent-light);
+    padding-bottom: 24px;
+  }
+  .price-amount {
+    font-family: var(--font-body);
+    font-weight: 500;
+  }
+  .swatch-color {
+    transition: transform 200ms ease;
+  }
+  .swatch:hover .swatch-color {
+    transform: scale(1.1);
+  }
+  .size-box {
+    transition: all 200ms ease;
+  }
+  .size-box:hover {
+    border-color: #000;
+    color: #000;
+  }
+  .space-x-3 > * + * { margin-left: 12px; }
+  .space-x-2 > * + * { margin-left: 8px; }
+  .space-x-4 > * + * { margin-left: 16px; }
+
+  @media (max-width: 1024px) {
+    .featured-product-grid {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+    .product-details {
+      padding-left: 0;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Featured Product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Select Product"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Promo Badge Text",
+      "default": "SEASON EXCLUSIVE"
+    },
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "Fallback Product Title",
+      "default": "L'ART DE VIVRE SILK TRENCH"
+    },
+    {
+      "type": "textarea",
+      "id": "fallback_description",
+      "label": "Fallback Description",
+      "default": "Crafted from fluid lightweight Italian satin-finish silk. This unstructured silhouette features an elegant drape, custom double-breasted beige horn buttons, and functional side welt pockets. Designed for fluid movement."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Add to Cart Label",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Product Detail",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

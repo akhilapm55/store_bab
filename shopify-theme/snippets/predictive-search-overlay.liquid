@@ -1,0 +1,145 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Predictive Search Overlay Snippet
+  Displays a beautiful full-screen modal overlay for typing search queries.
+{%- endcomment -%}
+
+<div class="search-overlay-modal" id="SearchOverlayModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="SearchModalTitle">
+  <div class="search-overlay-container flex flex-col justify-start">
+    
+    <!-- Top Action Bar -->
+    <div class="search-overlay-header flex items-center justify-between p-6">
+      <span class="search-modal-title logo-text text-neutral-400 font-serif text-sm uppercase tracking-widest" id="SearchModalTitle">BAB - PREDICTIVE DISCOVERY</span>
+      <button class="search-close-btn p-3 text-black hover:scale-105 transition-transform" id="SearchCloseTrigger" aria-label="Close search overlay">
+        {% render 'icons', icon: 'close' %}
+      </button>
+    </div>
+
+    <!-- Search Input Area -->
+    <div class="search-input-section py-12 border-b border-neutral-100">
+      <div class="container max-w-4xl mx-auto">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search-form relative">
+          <div class="search-input-wrapper flex items-center border-b border-black pb-4">
+            <span class="search-input-icon mr-4 text-neutral-400">
+              {% render 'icons', icon: 'search' %}
+            </span>
+            <input type="search"
+                   name="q"
+                   id="SearchInputMain"
+                   value="{{ search.terms | escape }}"
+                   placeholder="SEARCH SILK TRENCH, WOOL SUITING, ACCESSORIES..."
+                   class="search-input-element font-serif text-xl md:text-3xl font-light w-full bg-transparent border-none text-black focus:outline-none placeholder-neutral-300 uppercase tracking-wide"
+                   role="combobox"
+                   aria-expanded="false"
+                   aria-owns="predictive-search-results"
+                   aria-controls="predictive-search-results"
+                   aria-haspopup="listbox"
+                   aria-autocomplete="list"
+                   autocorrect="off"
+                   autocomplete="off"
+                   autocapitalize="off"
+                   spellcheck="false" />
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Suggestions & Predictive Results Body -->
+    <div class="search-results-section flex-1 overflow-y-auto py-12 bg-neutral-50/50">
+      <div class="container max-w-4xl mx-auto">
+        <div class="search-suggestions-grid grid grid-cols-1 md:grid-cols-2 gap-12" id="PredictiveSearchResults">
+          
+          <!-- Quick Suggestions Column -->
+          <div class="quick-links-column">
+            <h3 class="suggestions-header font-sans font-medium text-[10px] uppercase tracking-widest text-neutral-400 mb-6">
+              SUGGESTED DISCOVERIES
+            </h3>
+            <ul class="suggestions-links-list font-serif text-lg text-black space-y-4">
+              <li><a href="/search?q=trench" class="suggestion-link hover:underline block">L'ART DE VIVRE SILK TRENCH</a></li>
+              <li><a href="/search?q=suit" class="suggestion-link hover:underline block">DOUBLE BREASTED WOOL SUIT</a></li>
+              <li><a href="/search?q=silk" class="suggestion-link hover:underline block">ITALIAN SATIN SILK SHIRTS</a></li>
+              <li><a href="/search?q=minimal" class="suggestion-link hover:underline block">MONOCHROME BASICS</a></li>
+            </ul>
+          </div>
+
+          <!-- Featured Collections Preview Column -->
+          <div class="featured-collections-column">
+            <h3 class="suggestions-header font-sans font-medium text-[10px] uppercase tracking-widest text-neutral-400 mb-6">
+              POPULAR CATEGORIES
+            </h3>
+            <div class="collections-quick-grid grid grid-cols-3 gap-3">
+              <a href="/collections/menswear" class="col-quick-item text-center">
+                <div class="col-quick-img aspect-[3/4] rounded bg-neutral-100 overflow-hidden mb-2">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?q=80&w=150" alt="Menswear" class="object-cover w-full h-full">
+                </div>
+                <span class="col-quick-label font-sans text-[9px] uppercase tracking-widest font-medium text-black">Mens</span>
+              </a>
+              <a href="/collections/womenswear" class="col-quick-item text-center">
+                <div class="col-quick-img aspect-[3/4] rounded bg-neutral-100 overflow-hidden mb-2">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150" alt="Womenswear" class="object-cover w-full h-full">
+                </div>
+                <span class="col-quick-label font-sans text-[9px] uppercase tracking-widest font-medium text-black">Womens</span>
+              </a>
+              <a href="/collections/accessories" class="col-quick-item text-center">
+                <div class="col-quick-img aspect-[3/4] rounded bg-neutral-100 overflow-hidden mb-2">
+                  <img src="https://images.unsplash.com/photo-1509319117193-57bab727e09d?q=80&w=150" alt="Accessories" class="object-cover w-full h-full">
+                </div>
+                <span class="col-quick-label font-sans text-[9px] uppercase tracking-widest font-medium text-black">Accessories</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% style %}
+  .search-overlay-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ffffff;
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .search-overlay-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .search-overlay-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .search-close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .search-input-element {
+    border: none;
+    background: none;
+  }
+  .search-input-element:focus {
+    outline: none;
+  }
+  .suggestions-links-list li {
+    list-style: none;
+  }
+  .suggestions-links-list a {
+    transition: color 200ms ease;
+  }
+  .suggestions-links-list a:hover {
+    color: var(--color-accent-dark);
+  }
+  .space-y-4 > * + * { margin-top: 16px; }
+{% endstyle %}

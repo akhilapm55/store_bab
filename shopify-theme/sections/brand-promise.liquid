@@ -1,0 +1,211 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Brand Promise Section
+  Four premium pillars showing brand quality, pricing transparency, design, and longevity.
+{%- endcomment -%}
+
+<section class="brand-promise-section" id="Promise-{{ section.id }}" style="background-color: {{ section.settings.bg_color | default: '#ffffff' }}; border-bottom: 1px solid var(--color-accent-light);">
+  <div class="container">
+    
+    {%- if section.settings.title != blank -%}
+      <div class="section-header text-center mb-16">
+        <h2 class="section-title font-serif text-3xl md:text-4xl text-black uppercase tracking-wide">
+          {{ section.settings.title }}
+        </h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-subtitle font-sans text-xs text-neutral-500 uppercase tracking-widest mt-2">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="promise-grid">
+      {%- for block in section.blocks -%}
+        <div class="promise-card text-center flex flex-col items-center" {{ block.shopify_attributes }}>
+          
+          <div class="promise-icon-wrapper mb-6 flex items-center justify-center text-black">
+            {%- if block.settings.custom_svg != blank -%}
+              {{ block.settings.custom_svg }}
+            {%- else -%}
+              <!-- Fallback pre-designed luxury icons -->
+              {%- case block.settings.icon_choice -%}
+                {%- when 'quality' -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                {%- when 'price' -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                {%- when 'design' -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-1.5"></path>
+                    <path d="M14 9L5 18v3h3l9-9-3-3z"></path>
+                    <path d="M2 2l3 3"></path>
+                  </svg>
+                {%- when 'longevity' -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+              {%- endcase -%}
+            {%- endif -%}
+          </div>
+
+          <h3 class="promise-card-title font-sans font-medium text-sm tracking-widest text-black uppercase mb-3">
+            {{ block.settings.title }}
+          </h3>
+          
+          <p class="promise-card-text font-sans text-xs text-neutral-600 leading-relaxed max-w-xs">
+            {{ block.settings.description }}
+          </p>
+
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% style %}
+  .brand-promise-section {
+    padding: 100px 0;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-title {
+    font-size: 28px;
+    letter-spacing: 0.1em;
+  }
+  .section-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--color-accent-dark);
+  }
+  .promise-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .promise-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  .promise-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-duration) var(--transition-timing);
+  }
+  .promise-card:hover .promise-icon-wrapper {
+    background-color: #000000;
+    color: #ffffff;
+    transform: translateY(-5px);
+  }
+  .promise-card-title {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+  }
+  .promise-card-text {
+    font-size: 13px;
+    color: #555555;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1024px) {
+    .promise-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+  }
+  @media (max-width: 640px) {
+    .promise-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Brand Promises",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "THE BRAND STANDARDS"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Small Subtitle",
+      "default": "Quiet Luxury, Uncompromising Value"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Brand Promise Pillar",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_choice",
+          "label": "Built-in Icon",
+          "options": [
+            { "value": "quality", "label": "Shield (Premium Quality)" },
+            { "value": "price", "label": "Dollar Sign (Accessible Price)" },
+            { "value": "design", "label": "Ruler (Timeless Design)" },
+            { "value": "longevity", "label": "Clock (Built to Last)" }
+          ],
+          "default": "quality"
+        },
+        {
+          "type": "html",
+          "id": "custom_svg",
+          "label": "Custom SVG Code (Overrides Built-in)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Pillar Heading",
+          "default": "PREMIUM QUALITY"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Pillar Explanation",
+          "default": "Meticulously crafted from Italian silks and luxury long-staple Egyptian cottons. Designed to maintain elegance through decades of wear."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Promises (4 Pillars)",
+      "blocks": [
+        { "type": "promise", "settings": { "icon_choice": "quality", "title": "PREMIUM QUALITY" } },
+        { "type": "promise", "settings": { "icon_choice": "price", "title": "ACCESSIBLE PRICE" } },
+        { "type": "promise", "settings": { "icon_choice": "design", "title": "TIMELESS DESIGN" } },
+        { "type": "promise", "settings": { "icon_choice": "longevity", "title": "BUILT TO LAST" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

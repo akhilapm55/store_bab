@@ -1,0 +1,57 @@
+{
+  "current": {
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "enable_announcement_bar": true,
+          "bg_color": "#000000",
+          "text_color": "#ffffff"
+        },
+        "blocks": {
+          "announcement_1": {
+            "type": "announcement",
+            "settings": {
+              "text": "Premium Quality Tailoring | Worldwide complimentary delivery"
+            }
+          },
+          "announcement_2": {
+            "type": "announcement",
+            "settings": {
+              "text": "Free shipping on orders above ₹2000"
+            }
+          }
+        },
+        "block_order": [
+          "announcement_1",
+          "announcement_2"
+        ]
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_width": 120,
+          "brand_text": "BAB",
+          "sticky_header": true,
+          "transparent_header": true,
+          "enable_search": true,
+          "enable_account": true
+        }
+      }
+    },
+    "presets": {
+      "theme_info": {
+        "color_background": "#ffffff",
+        "color_text": "#000000",
+        "color_accent": "#DDD3BE",
+        "color_accent_light": "#FAF9F6",
+        "color_accent_dark": "#5C5446",
+        "border_radius": 6,
+        "cart_type": "drawer",
+        "social_instagram_link": "https://instagram.com/beabrand",
+        "social_facebook_link": "https://facebook.com/beabrand",
+        "social_pinterest_link": "https://pinterest.com/beabrand"
+      }
+    }
+  }
+}

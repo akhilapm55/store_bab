@@ -1,0 +1,217 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Collections Section
+  Renders a luxury bento/grid layout of collection categories (e.g. Men, Women, Accessories)
+{%- endcomment -%}
+
+<section class="collections-section" id="Collections-{{ section.id }}" style="background-color: {{ section.settings.bg_color | default: '#ffffff' }};">
+  <div class="container">
+    
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header text-center mb-16">
+        <h2 class="section-title font-serif text-3xl md:text-4xl text-black uppercase tracking-wide">
+          {{ section.settings.heading }}
+        </h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-subtitle font-sans text-xs text-neutral-500 uppercase tracking-widest mt-2">
+            {{ section.settings.subtitle }}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="collections-grid">
+      {%- for block in section.blocks -%}
+        {%- assign collection = collections[block.settings.collection] -%}
+        
+        <div class="collection-card zoom-image-container relative rounded-md group" {{ block.shopify_attributes }}>
+          <a href="{% if collection != blank %}{{ collection.url }}{% else %}/collections/all{% endif %}" class="collection-card-link block w-full h-full">
+            
+            <div class="collection-image-aspect-wrapper">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 800 }}"
+                     alt="{{ block.settings.image.alt | default: collection.title | default: 'Shop Collection' }}"
+                     class="collection-card-image rounded-md"
+                     width="600"
+                     height="800"
+                     loading="lazy" />
+              {%- elsif collection.image != blank -%}
+                <img src="{{ collection.image | image_url: width: 800 }}"
+                     alt="{{ collection.title | escape }}"
+                     class="collection-card-image rounded-md"
+                     width="600"
+                     height="800"
+                     loading="lazy" />
+              {%- else -%}
+                <!-- Custom Unsplash Placeholders according to the block indices -->
+                {%- assign fallback_img = 'https://images.unsplash.com/photo-1488161628813-04466f872be2?q=80&w=1000&auto=format&fit=crop' -%}
+                {%- if forloop.index == 2 -%}
+                  {%- assign fallback_img = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop' -%}
+                {%- elsif forloop.index == 3 -%}
+                  {%- assign fallback_img = 'https://images.unsplash.com/photo-1509319117193-57bab727e09d?q=80&w=1000&auto=format&fit=crop' -%}
+                {%- endif -%}
+                <div class="collection-placeholder rounded-md">
+                  <img src="{{ fallback_img }}" alt="Collection portrait" class="collection-card-image rounded-md object-cover" />
+                </div>
+              {%- endif -%}
+            </div>
+
+            <!-- Gradient Card Overlay -->
+            <div class="collection-card-overlay"></div>
+
+            <!-- Text Content inside Card -->
+            <div class="collection-card-content flex flex-col justify-end p-8 absolute inset-0 z-10 text-white">
+              <h3 class="collection-card-name font-serif text-2xl md:text-3xl uppercase tracking-wider mb-2">
+                {%- if collection != blank -%}{{ collection.title }}{%- else -%}{{ block.settings.title | default: 'COLLECTION' }}{%- endif -%}
+              </h3>
+              
+              <div class="collection-shop-now-trigger flex items-center space-x-2 opacity-80 group-hover:opacity-100 transition-opacity">
+                <span class="text-xs font-sans tracking-widest font-medium uppercase">Explore Pieces</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+            </div>
+
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% style %}
+  .collections-section {
+    padding: 100px 0;
+  }
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .collection-card {
+    background-color: var(--color-accent-light);
+    overflow: hidden;
+    position: relative;
+    border-radius: var(--border-radius);
+    aspect-ratio: 3/4;
+  }
+  .collection-image-aspect-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .collection-image-aspect-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .collection-placeholder {
+    width: 100%;
+    height: 100%;
+  }
+  .collection-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0) 100%);
+    z-index: 2;
+    transition: background-color var(--transition-duration) var(--transition-timing);
+  }
+  .collection-card:hover .collection-card-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%);
+  }
+  .collection-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding: 30px;
+  }
+  .collection-card-name {
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+  .collection-shop-now-trigger svg {
+    transition: transform var(--transition-duration) var(--transition-timing);
+  }
+  .collection-card:hover .collection-shop-now-trigger svg {
+    transform: translateX(5px);
+  }
+
+  @media (max-width: 1024px) {
+    .collections-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .collection-card {
+      aspect-ratio: 4/5;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "CURATED COLLECTIONS"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Small Subtitle",
+      "default": "Precision-Crafted Categories"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Shopify Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title Override",
+          "default": "Collection Title"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Image Card Override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collections Trio",
+      "blocks": [
+        { "type": "collection_card", "settings": { "title": "MEN" } },
+        { "type": "collection_card", "settings": { "title": "WOMEN" } },
+        { "type": "collection_card", "settings": { "title": "ACCESSORIES" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

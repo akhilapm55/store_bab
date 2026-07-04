@@ -1,0 +1,235 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Hero Section
+  A high-end editorial split screen layout: typography on the left, model image on the right.
+{%- endcomment -%}
+
+<section class="hero-section" id="Hero-{{ section.id }}" style="background-color: {{ section.settings.bg_color | default: '#FAF9F6' }};">
+  <div class="container w-full">
+    <div class="hero-grid">
+      
+      <!-- Text content (Left side) -->
+      <div class="hero-content-column fade-up-element flex flex-col justify-center">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="hero-subtitle mb-4 block">{{ section.settings.subtitle }}</span>
+        {%- endif -%}
+        
+        <h1 class="hero-title font-serif text-black leading-none mb-6">
+          {{ section.settings.heading | default: 'DESIGNED TO BE YOUR OWN BRAND' }}
+        </h1>
+        
+        {%- if section.settings.description != blank -%}
+          <p class="hero-desc font-sans text-neutral-600 mb-8 max-w-lg leading-relaxed">
+            {{ section.settings.description }}
+          </p>
+        {%- endif -%}
+
+        <!-- Hero Buttons -->
+        <div class="hero-buttons flex flex-wrap gap-4 items-center mt-2">
+          {%- if section.settings.button_1_label != blank -%}
+            <a href="{{ section.settings.button_1_link | default: '/collections/all' }}" class="btn btn-primary button button-primary">
+              {{ section.settings.button_1_label }}
+            </a>
+          {%- endif -%}
+          
+          {%- if section.settings.button_2_label != blank -%}
+            <a href="{{ section.settings.button_2_link | default: '/pages/our-story' }}" class="btn btn-secondary button button-secondary">
+              {{ section.settings.button_2_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Hero Lifestyle Image (Right side) -->
+      <div class="hero-image-column zoom-image-container relative">
+        {%- if section.settings.image != blank -%}
+          <div class="hero-image-aspect-wrapper">
+            <img src="{{ section.settings.image | image_url: width: 1000 }}"
+                 alt="{{ section.settings.image.alt | default: 'BAB luxury fashion model' }}"
+                 class="hero-lifestyle-image rounded-md shadow-sm"
+                 width="800"
+                 height="1000"
+                 loading="eager" />
+          </div>
+        {%- else -%}
+          <!-- Placeholder fashion imagery when no custom image is selected -->
+          <div class="hero-image-placeholder rounded-md flex items-center justify-center bg-neutral-200 text-neutral-400">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop"
+                 alt="Fallback model image"
+                 class="hero-lifestyle-image rounded-md object-cover" />
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% style %}
+  .hero-section {
+    padding-top: calc(100px + 40px); /* Account for transparent header */
+    padding-bottom: 80px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .hero-content-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 20px;
+  }
+  .hero-title {
+    font-size: clamp(3.2rem, 5.5vw, 6rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-accent-dark, #5C5446);
+  }
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 300;
+    color: #4a4a4a;
+    max-width: 480px;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+  }
+  .hero-image-column {
+    width: 100%;
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+  }
+  .hero-image-aspect-wrapper {
+    position: relative;
+    padding-top: 125%; /* 4:5 Aspect Ratio for luxury look */
+    width: 100%;
+    overflow: hidden;
+  }
+  .hero-image-aspect-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .hero-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background-color: #eee;
+    overflow: hidden;
+  }
+  .hero-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-section {
+      padding-top: 140px;
+      padding-bottom: 60px;
+      min-height: auto;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+    .hero-content-column {
+      padding-right: 0;
+      text-align: center;
+      align-items: center;
+    }
+    .hero-buttons {
+      justify-content: center;
+    }
+    .hero-desc {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Hero Section",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Small Subtitle",
+      "default": "PREMIUM AUTUMN / WINTER '26"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Huge Title",
+      "default": "BE YOUR OWN BRAND"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Short Paragraph",
+      "default": "A curated collection of modern essentials crafted with meticulous attention to detail. Designed for those who let their clothing speak with quiet authority."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Primary Button Label",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Secondary Button Label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Lifestyle Model Image"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#FAF9F6"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Split Screen",
+      "category": "Image with Text"
+    }
+  ]
+}
+{% endschema %}

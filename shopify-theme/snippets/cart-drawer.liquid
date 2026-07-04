@@ -1,0 +1,159 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Cart Drawer Snippet
+  Slide-out right-hand cart drawer that dynamically lists item lines, counts, and checkout totals.
+{%- endcomment -%}
+
+<div class="cart-drawer-overlay" id="CartDrawerOverlay" aria-hidden="true">
+  <div class="cart-drawer flex flex-col" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle">
+    
+    <!-- Header -->
+    <div class="cart-drawer-header flex items-center justify-between border-b p-6">
+      <h2 id="CartDrawerTitle" class="cart-drawer-title font-serif text-lg uppercase tracking-wider text-black">
+        Shopping Bag (<span class="drawer-count">{{ cart.item_count | default: 0 }}</span>)
+      </h2>
+      <button class="drawer-close-btn p-2" id="CartDrawerCloseBtn" aria-label="Close bag">
+        {% render 'icons', icon: 'close' %}
+      </button>
+    </div>
+
+    <!-- Items Container -->
+    <div class="cart-drawer-items flex-1 overflow-y-auto p-6" id="CartDrawerItems">
+      {%- if cart.item_count > 0 -%}
+        <div class="cart-drawer-lines flex flex-col space-y-6">
+          {%- for item in cart.items -%}
+            <div class="cart-drawer-item flex space-x-4 border-b pb-6" data-key="{{ item.key }}">
+              
+              <!-- Item Image -->
+              <div class="drawer-item-image w-20 aspect-[3/4] bg-neutral-100 rounded overflow-hidden">
+                <img src="{{ item.image | image_url: width: 150 }}" alt="{{ item.product.title }}" class="object-cover w-full h-full" loading="lazy">
+              </div>
+
+              <!-- Item Content -->
+              <div class="drawer-item-content flex-1 flex flex-col justify-between">
+                <div class="drawer-item-details">
+                  <h3 class="drawer-item-title font-sans font-medium text-xs uppercase tracking-wider text-black">
+                    <a href="{{ item.url }}">{{ item.product.title }}</a>
+                  </h3>
+                  {%- if item.variant.title != 'Default Title' -%}
+                    <span class="drawer-item-variant font-sans text-[10px] text-neutral-500 uppercase tracking-widest mt-1 block">
+                      {{ item.variant.title }}
+                    </span>
+                  {%- endif -%}
+                  <span class="drawer-item-price font-sans text-xs text-neutral-800 font-light mt-2 block">
+                    {{ item.price | money }}
+                  </span>
+                </div>
+
+                <!-- Quantity Increments -->
+                <div class="drawer-item-actions flex items-center justify-between mt-3">
+                  <div class="quantity-picker-wrapper flex items-center border border-neutral-200 rounded">
+                    <button class="qty-btn p-1 px-2.5 text-neutral-500 hover:text-black font-light" data-action="decrement" aria-label="Decrease quantity">-</button>
+                    <span class="qty-count text-xs font-medium px-2">{{ item.quantity }}</span>
+                    <button class="qty-btn p-1 px-2.5 text-neutral-500 hover:text-black font-light" data-action="increment" aria-label="Increase quantity">+</button>
+                  </div>
+                  
+                  <button class="drawer-item-remove-btn font-sans text-[10px] uppercase tracking-widest text-neutral-400 hover:text-black underline" data-action="remove">
+                    Remove
+                  </button>
+                </div>
+
+              </div>
+
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <!-- Empty Cart Illustration State -->
+        <div class="cart-drawer-empty flex flex-col items-center justify-center text-center h-full py-20">
+          <div class="empty-bag-icon text-neutral-300 mb-6">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <h3 class="font-serif text-base uppercase tracking-wider text-black mb-3">Your Bag is Empty</h3>
+          <p class="font-sans text-xs text-neutral-500 leading-relaxed font-light max-w-xs mb-8">
+            Tailor your authority. Explore our minimalist garments and curate your custom capsule.
+          </p>
+          <a href="/collections/all" class="btn btn-primary button button-primary w-full text-center py-4 rounded text-xs" id="CartDrawerEmptyBtn">
+            Shop Collections
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Subtotal Footer (Locked to Bottom) -->
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-drawer-footer border-t bg-neutral-50 p-6">
+        <div class="drawer-footer-line flex justify-between items-center mb-4 font-sans uppercase text-xs tracking-widest font-medium text-black">
+          <span>Subtotal</span>
+          <span class="subtotal-amount">{{ cart.total_price | money }}</span>
+        </div>
+        <p class="drawer-footer-disclaimer font-sans text-[10px] text-neutral-400 leading-relaxed mb-6 font-light">
+          Duties, taxes, and complimentary luxury shipping calculated at secure checkout.
+        </p>
+        <div class="drawer-footer-buttons flex flex-col space-y-3">
+          <a href="/checkout" class="btn btn-primary button button-primary w-full text-center py-4 rounded text-xs tracking-widest font-semibold">
+            PROCEED TO SECURE CHECKOUT
+          </a>
+          <button class="btn btn-secondary button button-secondary w-full text-center py-4 rounded text-xs tracking-widest font-semibold" id="CartDrawerContinueBtn">
+            CONTINUE SHOPPING
+          </button>
+        </div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% style %}
+  .cart-drawer-lines {
+    display: flex;
+    flex-direction: column;
+  }
+  .cart-drawer-item {
+    display: flex;
+    gap: 16px;
+    border-bottom: 1px solid var(--color-accent-light);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+  }
+  .drawer-item-image {
+    width: 80px;
+    height: 106px;
+    flex-shrink: 0;
+  }
+  .drawer-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .drawer-item-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .quantity-picker-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    background: #fff;
+  }
+  .qty-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .cart-drawer-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .space-y-6 > * + * { margin-top: 24px; }
+  .space-y-3 > * + * { margin-top: 12px; }
+{% endstyle %}

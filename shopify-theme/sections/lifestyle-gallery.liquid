@@ -1,0 +1,196 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Lifestyle Lookbook Gallery
+  Generates a high-end alternating bento lookbook. Large images, spacious margins.
+{%- endcomment -%}
+
+<section class="lifestyle-gallery-section" id="Lookbook-{{ section.id }}" style="background-color: {{ section.settings.bg_color | default: '#FAF9F6' }};">
+  <div class="container">
+    
+    {%- if section.settings.title != blank -%}
+      <div class="section-header text-center mb-16">
+        <h2 class="section-title font-serif text-3xl md:text-4xl text-black uppercase tracking-wide">
+          {{ section.settings.title }}
+        </h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-subtitle font-sans text-xs text-neutral-500 uppercase tracking-widest mt-2">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="lookbook-gallery-grid">
+      {%- for block in section.blocks -%}
+        <div class="lookbook-item {% if block.settings.column_width == 'full' %}lookbook-item--full{% else %}lookbook-item--half{% endif %} zoom-image-container relative rounded-md group" {{ block.shopify_attributes }}>
+          
+          <div class="lookbook-image-wrapper">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 1200 }}"
+                   alt="{{ block.settings.image.alt | default: 'BAB luxury lookbook representation' }}"
+                   class="lookbook-img rounded-md"
+                   loading="lazy" />
+            {%- else -%}
+              <!-- Diverse editorial lookbook illustrations -->
+              {%- assign lookbook_img = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop' -%}
+              {%- if forloop.index == 2 -%}
+                {%- assign lookbook_img = 'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?q=80&w=1200&auto=format&fit=crop' -%}
+              {%- elsif forloop.index == 3 -%}
+                {%- assign lookbook_img = 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop' -%}
+              {%- endif -%}
+              <div class="lookbook-placeholder rounded-md">
+                <img src="{{ lookbook_img }}" alt="Lookbook image placeholder" class="lookbook-img rounded-md object-cover" />
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.caption != blank or block.settings.link_label != blank -%}
+            <div class="lookbook-overlay flex flex-col justify-end p-8 absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent z-10 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              {%- if block.settings.caption != blank -%}
+                <h3 class="lookbook-caption font-serif text-xl md:text-2xl tracking-wide mb-2">{{ block.settings.caption }}</h3>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <a href="{{ block.settings.link_url | default: '/collections/all' }}" class="lookbook-link font-sans text-xs uppercase tracking-widest font-medium flex items-center space-x-1.5 hover:underline">
+                  <span>{{ block.settings.link_label }}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% style %}
+  .lifestyle-gallery-section {
+    padding: 120px 0;
+  }
+  .lookbook-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+  .lookbook-item {
+    overflow: hidden;
+    position: relative;
+    border-radius: var(--border-radius);
+    background-color: var(--color-accent-light);
+  }
+  .lookbook-item--full {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+  }
+  .lookbook-item--half {
+    aspect-ratio: 4/5;
+  }
+  .lookbook-image-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .lookbook-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lookbook-placeholder {
+    width: 100%;
+    height: 100%;
+  }
+  .lookbook-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0) 100%);
+    transition: opacity 300ms ease;
+  }
+  .lookbook-item:hover .lookbook-overlay {
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .lookbook-gallery-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .lookbook-item--full {
+      grid-column: span 1;
+      aspect-ratio: 4/5;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Lifestyle Gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "THE EDITORIAL SERIES"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Small Subtitle",
+      "default": "In-situ details from Lookbook III"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#FAF9F6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gallery_item",
+      "name": "Lookbook Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Gallery Image"
+        },
+        {
+          "type": "select",
+          "id": "column_width",
+          "label": "Column Width",
+          "options": [
+            { "value": "half", "label": "Half (Grid column)" },
+            { "value": "full", "label": "Full Width (Spread row)" }
+          ],
+          "default": "half"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Hover Caption text"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Hover Button Label"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Hover Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook Bento Grid",
+      "blocks": [
+        { "type": "gallery_item", "settings": { "column_width": "half", "caption": "THE SILK LINING", "link_label": "Discover detail" } },
+        { "type": "gallery_item", "settings": { "column_width": "half", "caption": "GEOMETRIC COLLAR STRUCTURE", "link_label": "Discover detail" } },
+        { "type": "gallery_item", "settings": { "column_width": "full", "caption": "AESTHETICS IN QUIET MOTION", "link_label": "View Lookbook" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

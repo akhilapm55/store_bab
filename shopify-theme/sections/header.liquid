@@ -1,0 +1,307 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Header Section
+  Allows logo customizers, dynamic navigation, search, cart, and transparency controls.
+{%- endcomment -%}
+
+<header class="site-header{% if section.settings.sticky_header %} site-header--sticky{% endif %}{% if section.settings.transparent_header and template.name == 'index' %} site-header--transparent{% endif %}" id="shopify-section-header">
+  <div class="container">
+    <div class="header-wrapper">
+      
+      <!-- Mobile Hamburger -->
+      <button class="mobile-nav-toggle md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation">
+        {% render 'icons', icon: 'hamburger' %}
+      </button>
+
+      <!-- Logo / Brand Name -->
+      <div class="header-logo">
+        <a href="{{ routes.root_url }}" class="header-logo-link">
+          {%- if section.settings.logo != blank -%}
+            {%- assign logo_height = section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio -%}
+            <img src="{{ section.settings.logo | image_url: width: section.settings.logo_width }}"
+                 class="logo-image"
+                 alt="{{ section.settings.logo.alt | default: shop.name }}"
+                 width="{{ section.settings.logo_width }}"
+                 height="{{ logo_height }}"
+                 loading="eager" />
+          {%- else -%}
+            <span class="logo-text">{{ section.settings.brand_text | default: 'BAB' }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-navigation hidden md:flex" role="navigation">
+        <ul class="nav-menu flex space-x-8">
+          {%- for link in linklists[section.settings.menu].links -%}
+            <li class="nav-item">
+              <a href="{{ link.url }}" class="nav-link{% if link.active %} nav-link--active{% endif %}">
+                {{ link.title }}
+              </a>
+            </li>
+          {%- else -%}
+            <!-- Fallback luxury menu items as requested -->
+            <li class="nav-item"><a href="/" class="nav-link nav-link--active">Home</a></li>
+            <li class="nav-item"><a href="/collections/all" class="nav-link">Shop</a></li>
+            <li class="nav-item"><a href="/pages/our-story" class="nav-link">Our Story</a></li>
+            <li class="nav-item"><a href="/blogs/news" class="nav-link">Journal</a></li>
+            <li class="nav-item"><a href="/pages/contact" class="nav-link">Contact</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <!-- Secondary Utility Icons -->
+      <div class="header-utilities flex items-center space-x-6">
+        
+        <!-- Search Toggle -->
+        {%- if section.settings.enable_search -%}
+          <button class="utility-btn header-search-trigger" aria-label="Search items">
+            {% render 'icons', icon: 'search' %}
+          </button>
+        {%- endif -%}
+
+        <!-- Account (Login) -->
+        {%- if shop.customer_accounts_enabled and section.settings.enable_account -%}
+          <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="utility-btn" aria-label="Customer Account">
+            {% render 'icons', icon: 'account' %}
+          </a>
+        {%- endif -%}
+
+        <!-- Cart Bag -->
+        <button class="utility-btn header-cart-trigger relative" aria-label="Shopping Cart Drawer" id="cart-icon-bubble">
+          {% render 'icons', icon: 'cart' %}
+          <span class="cart-count-badge">{{ cart.item_count | default: 0 }}</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-menu-drawer" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-logo">{{ section.settings.brand_text | default: 'BAB' }}</span>
+      <button class="mobile-menu-close" aria-label="Close menu">
+        {% render 'icons', icon: 'close' %}
+      </button>
+    </div>
+    <nav class="mobile-nav" role="navigation">
+      <ul class="mobile-nav-list">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li><a href="{{ link.url }}" class="mobile-nav-link">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a href="/" class="mobile-nav-link">Home</a></li>
+          <li><a href="/collections/all" class="mobile-nav-link">Shop</a></li>
+          <li><a href="/pages/our-story" class="mobile-nav-link">Our Story</a></li>
+          <li><a href="/blogs/news" class="mobile-nav-link">Journal</a></li>
+          <li><a href="/pages/contact" class="mobile-nav-link">Contact</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+{% style %}
+  .site-header {
+    background-color: var(--color-background);
+  }
+  .site-header--transparent {
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  .site-header--transparent .nav-link,
+  .site-header--transparent .logo-text,
+  .site-header--transparent .utility-btn {
+    color: #ffffff;
+  }
+  .site-header--transparent .nav-link::after {
+    background-color: #ffffff;
+  }
+  .site-header--sticky.site-header--transparent {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+  }
+  .site-header--sticky.site-header--transparent .nav-link,
+  .site-header--sticky.site-header--transparent .logo-text,
+  .site-header--sticky.site-header--transparent .utility-btn {
+    color: var(--color-text);
+  }
+  .site-header--sticky.site-header--transparent .nav-link::after {
+    background-color: #000000;
+  }
+  
+  .header-logo-link {
+    display: inline-block;
+  }
+  .logo-text {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+  }
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .space-x-8 > * + * { margin-left: 32px; }
+  .space-x-6 > * + * { margin-left: 24px; }
+  .hidden { display: none; }
+  @media (min-width: 768px) {
+    .md\:flex { display: flex; }
+    .md\:hidden { display: none; }
+  }
+  
+  .utility-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    transition: transform var(--transition-duration) var(--transition-timing);
+  }
+  .utility-btn:hover {
+    transform: translateY(-2px);
+  }
+  .cart-count-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #000;
+    color: #fff;
+    font-size: 9px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+  .site-header--transparent .cart-count-badge {
+    background-color: #fff;
+    color: #000;
+  }
+  .site-header--sticky .cart-count-badge {
+    background-color: #000;
+    color: #fff;
+  }
+
+  /* Mobile Drawer Overlay styles */
+  .mobile-menu-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .mobile-menu-drawer.is-active {
+    display: block;
+    opacity: 1;
+  }
+  .mobile-menu-inner {
+    width: 80%;
+    max-width: 320px;
+    height: 100%;
+    background-color: #ffffff;
+    padding: 30px;
+    transform: translateX(-100%);
+    transition: transform 300ms ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-menu-drawer.is-active .mobile-menu-inner {
+    transform: translateX(0);
+  }
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .mobile-menu-logo {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    letter-spacing: 0.15em;
+  }
+  .mobile-menu-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .mobile-nav-list li {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .mobile-nav-link {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 250,
+      "step": 10,
+      "default": 120,
+      "unit": "px",
+      "label": "Custom logo width"
+    },
+    {
+      "type": "text",
+      "id": "brand_text",
+      "label": "Brand Name Fallback",
+      "default": "BAB"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu Selector",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Enable Sticky Header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_header",
+      "label": "Enable Transparent Header (Home)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Enable Search Toggle",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_account",
+      "label": "Enable Account Login",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

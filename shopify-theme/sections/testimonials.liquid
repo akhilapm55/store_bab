@@ -1,0 +1,285 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Testimonials Section
+  An editorial quote slider with star ratings and responsive, premium layouts.
+{%- endcomment -%}
+
+<section class="testimonials-section" id="Testimonials-{{ section.id }}" style="background-color: {{ section.settings.bg_color | default: '#ffffff' }}; border-top: 1px solid var(--color-accent-light); border-bottom: 1px solid var(--color-accent-light);">
+  <div class="container">
+    
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header text-center mb-16">
+        <h2 class="section-title font-serif text-3xl md:text-4xl text-black uppercase tracking-wide">
+          {{ section.settings.heading }}
+        </h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-subtitle font-sans text-xs text-neutral-500 uppercase tracking-widest mt-2">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="testimonials-slider-container">
+      <div class="testimonials-slider flex" id="testimonial-slides">
+        {%- for block in section.blocks -%}
+          <div class="testimonial-slide {% if forloop.first %}is-active{% endif %} flex flex-col items-center text-center px-4" {{ block.shopify_attributes }}>
+            
+            <!-- Stars -->
+            <div class="testimonial-stars flex space-x-1 text-gold-400 mb-6" style="color: {{ section.settings.star_color | default: '#D4AF37' }};">
+              {%- for i in (1..block.settings.rating) -%}
+                {% render 'icons', icon: 'star' %}
+              {%- endfor -%}
+            </div>
+
+            <!-- Review quote -->
+            <blockquote class="testimonial-quote font-serif italic text-black leading-relaxed max-w-3xl mb-8">
+              "{{ block.settings.quote }}"
+            </blockquote>
+
+            <!-- Author & Verified Status -->
+            <div class="testimonial-author-wrapper flex items-center space-x-2">
+              <span class="testimonial-author font-sans font-medium text-xs uppercase tracking-widest text-black">
+                {{ block.settings.author }}
+              </span>
+              {%- if block.settings.verified -%}
+                <span class="verified-badge font-sans text-neutral-400 text-[10px] uppercase tracking-wider flex items-center">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="mr-1 inline">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Verified Purchase
+                </span>
+              {%- endif -%}
+            </div>
+
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Testimonial Slider Navigations -->
+      {%- if section.blocks.size > 1 -%}
+        <div class="testimonial-nav flex justify-center space-x-4 mt-12">
+          <button class="testimonial-nav-btn prev-btn" id="testimonial-prev-trigger" aria-label="Previous testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <div class="testimonial-dots-indicators flex items-center space-x-2">
+            {%- for block in section.blocks -%}
+              <span class="dot-indicator {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}"></span>
+            {%- endfor -%}
+          </div>
+          <button class="testimonial-nav-btn next-btn" id="testimonial-next-trigger" aria-label="Next testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+  </div>
+</section>
+
+{% style %}
+  .testimonials-section {
+    padding: 120px 0;
+  }
+  .testimonials-slider-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .testimonials-slider {
+    width: 100%;
+    position: relative;
+    min-height: 200px;
+  }
+  .testimonial-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 400ms ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .testimonial-slide.is-active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+  }
+  .testimonial-stars {
+    display: flex;
+    justify-content: center;
+  }
+  .testimonial-quote {
+    font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+    font-weight: 300;
+  }
+  .testimonial-author {
+    font-weight: 500;
+  }
+  .verified-badge {
+    color: var(--color-accent-dark);
+  }
+  .testimonial-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .testimonial-nav-btn {
+    background: none;
+    border: 1px solid var(--color-accent);
+    color: #000;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 300ms ease;
+  }
+  .testimonial-nav-btn:hover {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+  }
+  .dot-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 300ms ease;
+  }
+  .dot-indicator.is-active {
+    background-color: #000000;
+  }
+  .space-x-1 > * + * { margin-left: 4px; }
+  .space-x-2 > * + * { margin-left: 8px; }
+  .space-x-4 > * + * { margin-left: 16px; }
+{% endstyle %}
+
+{% javascript %}
+  document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('.dot-indicator');
+    const prevBtn = document.getElementById('testimonial-prev-trigger');
+    const nextBtn = document.getElementById('testimonial-next-trigger');
+    
+    if (slides.length <= 1) return;
+    
+    let currentIndex = 0;
+    
+    function showSlide(index) {
+      slides[currentIndex].classList.remove('is-active');
+      dots[currentIndex].classList.remove('is-active');
+      
+      currentIndex = index;
+      if (currentIndex < 0) currentIndex = slides.length - 1;
+      if (currentIndex >= slides.length) currentIndex = 0;
+      
+      slides[currentIndex].classList.add('is-active');
+      dots[currentIndex].classList.add('is-active');
+    }
+    
+    if (prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => {
+        showSlide(currentIndex - 1);
+      });
+      nextBtn.addEventListener('click', () => {
+        showSlide(currentIndex + 1);
+      });
+    }
+    
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const index = parseInt(dot.getAttribute('data-index'));
+        showSlide(index);
+      });
+    });
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "THE EXPERIENCES"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Small Subtitle",
+      "default": "Shared Authority in Our Craft"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#D4AF37"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review Quote",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "label": "Star Rating"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Testimonial Quote",
+          "default": "The quality of the Wool Trench Coat surpasses any designer label I have owned in the last ten years. Meticulous linings, clean borders, and heavy fabrics that make you feel truly expensive. Worth every single penny."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "ALEXANDER V."
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Is Verified Buyer",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Quote Series",
+      "blocks": [
+        { "type": "review", "settings": { "author": "ALEXANDER V." } },
+        { "type": "review", "settings": { "author": "DIANA M.", "quote": "Stunning drapes on the silk trenches! It is beautiful, quiet, heavy, and lets me feel like I am my own brand. Zero loud labeling is exactly what the luxury industry was missing." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

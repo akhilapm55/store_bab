@@ -1,0 +1,107 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "BAB - BE A BRAND Premium",
+    "theme_version": "1.0.0",
+    "theme_author": "BAB Tailoring Team",
+    "theme_documentation_url": "https://beabrand.luxury/docs",
+    "theme_support_url": "https://beabrand.luxury/support"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Warm Beige Accent",
+        "default": "#DDD3BE"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_light",
+        "label": "Warm Beige Light",
+        "default": "#FAF9F6"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_dark",
+        "label": "Warm Beige Dark",
+        "default": "#5C5446"
+      }
+    ]
+  },
+  {
+    "name": "Layout & Style",
+    "settings": [
+      {
+        "type": "range",
+        "id": "border_radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "default": 6,
+        "unit": "px",
+        "label": "Global Border Radius"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon Icon Image"
+      }
+    ]
+  },
+  {
+    "name": "Cart Settings",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart Experience Type",
+        "options": [
+          { "value": "page", "label": "Standard Cart Page" },
+          { "value": "drawer", "label": "Slide-Out Drawer (Right)" }
+        ],
+        "default": "drawer"
+      }
+    ]
+  },
+  {
+    "name": "Social Media Channels",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram Link URL",
+        "default": "https://instagram.com/beabrand.luxury"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook Link URL",
+        "default": "https://facebook.com/beabrand.luxury"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest Link URL",
+        "default": "https://pinterest.com/beabrand.luxury"
+      }
+    ]
+  }
+]

@@ -1,0 +1,158 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Newsletter Section
+  Elegant modern minimalist style for newsletter subscription with a quiet luxury card.
+{%- endcomment -%}-
+
+<section class="newsletter-section" id="Newsletter-{{ section.id }}" style="background-color: {{ section.settings.bg_color | default: '#FAF9F6' }};">
+  <div class="container">
+    <div class="newsletter-card rounded-md shadow-sm border border-neutral-100 flex flex-col items-center text-center">
+      
+      <span class="newsletter-subtitle font-sans text-xs text-neutral-500 uppercase tracking-widest mb-4">
+        {{ section.settings.subtitle | default: 'MEMBER PRIVILEGES' }}
+      </span>
+
+      <h2 class="newsletter-title font-serif text-3xl md:text-5xl text-black uppercase tracking-wide mb-4">
+        {{ section.settings.heading | default: 'JOIN THE JOURNAL' }}
+      </h2>
+
+      <p class="newsletter-description font-sans text-neutral-600 leading-relaxed font-light mb-8 max-w-xl text-xs md:text-sm">
+        {{ section.settings.description | default: 'Receive early private access to bespoke capsule collections, invitation-only boutique launches, and journal articles on contemporary art and quiet tailoring.' }}
+      </p>
+
+      <!-- Shopify standard newsletter subscription form -->
+      {%- form 'customer', class: 'newsletter-form w-full max-w-lg' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="newsletter-form-inner flex flex-col md:flex-row gap-4 w-full">
+          
+          <div class="field-wrapper flex-1 relative">
+            <input id="NewsletterForm--{{ section.id }}"
+                   type="email"
+                   name="contact[email]"
+                   class="form-input rounded"
+                   value="{{ form.email }}"
+                   aria-required="true"
+                   autocorrect="off"
+                   autocapitalize="off"
+                   autocomplete="email"
+                   {% if form.errors %}
+                     autofocus
+                     aria-invalid="true"
+                     aria-describedby="Newsletter-error--{{ section.id }}"
+                   {% elsif form.posted_successfully? %}
+                     aria-describedby="Newsletter-success--{{ section.id }}"
+                   {% endif %}
+                   placeholder="Your email address"
+                   required />
+          </div>
+
+          <button type="submit" class="btn btn-primary button button-primary" name="commit" id="Subscribe--{{ section.id }}" aria-label="Subscribe to newsletter">
+            {{ section.settings.button_label | default: 'SUBSCRIBE' }}
+          </button>
+
+        </div>
+
+        {%- if form.errors -%}
+          <small class="newsletter-form-message newsletter-form-error text-red-500 font-sans text-xs mt-3 block" id="Newsletter-error--{{ section.id }}">
+            {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+          </small>
+        {%- endif -%}
+
+        {%- if form.posted_successfully? -%}
+          <p class="newsletter-form-message newsletter-form-success text-emerald-600 font-sans text-xs mt-3 block" id="Newsletter-success--{{ section.id }}">
+            Thank you. You have been added to our private journal list.
+          </p>
+        {%- endif -%}
+
+      {%- endform -%}
+
+    </div>
+  </div>
+</section>
+
+{% style %}
+  .newsletter-section {
+    padding: 120px 0;
+  }
+  .newsletter-card {
+    background-color: #ffffff;
+    padding: 80px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-accent-light);
+  }
+  .newsletter-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+  }
+  .newsletter-title {
+    font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+    font-weight: 300;
+  }
+  .newsletter-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .newsletter-form-inner {
+    display: flex;
+    gap: 12px;
+  }
+  .field-wrapper {
+    flex-grow: 1;
+  }
+
+  @media (max-width: 768px) {
+    .newsletter-card {
+      padding: 50px 20px;
+    }
+    .newsletter-form-inner {
+      flex-direction: column;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Newsletter Subscribe",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Small Subtitle",
+      "default": "MEMBER PRIVILEGES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Title",
+      "default": "JOIN THE JOURNAL"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section Subtext",
+      "default": "Receive early private access to bespoke capsule collections, invitation-only boutique launches, and journal articles on contemporary art and quiet tailoring."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SUBSCRIBE"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#FAF9F6"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Minimalist Newsletter",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

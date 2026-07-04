@@ -1,0 +1,249 @@
+{%- comment -%}
+  BAB - BE A BRAND | Shopify Footer Section
+  A highly organized editorial multi-column directory footer with logo, links, social icons, and credit lines.
+{%- endcomment -%}
+
+<footer class="site-footer" id="site-footer" style="background-color: {{ section.settings.bg_color | default: '#000000' }}; color: {{ section.settings.text_color | default: '#ffffff' }}; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+  <div class="container">
+    <div class="footer-grid">
+      
+      <!-- Brand Logo Column -->
+      <div class="footer-column footer-column--brand flex flex-col justify-between">
+        <div class="brand-branding-wrapper">
+          <span class="footer-logo-text font-serif text-2xl uppercase tracking-widest text-white mb-4 block">
+            {{ section.settings.brand_text | default: 'BAB' }}
+          </span>
+          <p class="footer-brand-desc font-sans text-xs text-neutral-400 max-w-xs leading-relaxed font-light mb-6">
+            {{ section.settings.brand_desc | default: 'Designing tailored, quiet-luxury contemporary garments that empower you to represent yourself. Be your own brand.' }}
+          </p>
+        </div>
+        
+        <!-- Social Icons rendering -->
+        {%- if section.settings.show_socials -%}
+          <div class="footer-socials flex space-x-4">
+            {%- if settings.social_instagram_link != blank or true -%}
+              <a href="{{ settings.social_instagram_link | default: '#' }}" class="social-icon-link hover:text-neutral-300" aria-label="Follow us on Instagram">
+                {% render 'icons', icon: 'instagram' %}
+              </a>
+            {%- endif -%}
+            {%- if settings.social_facebook_link != blank or true -%}
+              <a href="{{ settings.social_facebook_link | default: '#' }}" class="social-icon-link hover:text-neutral-300" aria-label="Follow us on Facebook">
+                {% render 'icons', icon: 'facebook' %}
+              </a>
+            {%- endif -%}
+            {%- if settings.social_pinterest_link != blank or true -%}
+              <a href="{{ settings.social_pinterest_link | default: '#' }}" class="social-icon-link hover:text-neutral-300" aria-label="Follow us on Pinterest">
+                {% render 'icons', icon: 'pinterest' %}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Quick Links Column -->
+      <div class="footer-column">
+        <h3 class="footer-title font-sans font-medium text-[11px] uppercase tracking-widest text-white mb-6">
+          {{ section.settings.menu_1_title | default: 'QUICK LINKS' }}
+        </h3>
+        <ul class="footer-menu">
+          {%- for link in linklists[section.settings.menu_1].links -%}
+            <li class="mb-3"><a href="{{ link.url }}" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">{{ link.title }}</a></li>
+          {%- else -%}
+            <!-- Fallbacks for theme demo -->
+            <li class="mb-3"><a href="/collections/all" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">Shop All Collections</a></li>
+            <li class="mb-3"><a href="/collections/mens-outerwear" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">Menswear tailoring</a></li>
+            <li class="mb-3"><a href="/collections/womens-suits" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">Womenswear fluid trench</a></li>
+            <li class="mb-3"><a href="/blogs/journal" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">Bespoke Editorial Journal</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <!-- Customer Care Column -->
+      <div class="footer-column">
+        <h3 class="footer-title font-sans font-medium text-[11px] uppercase tracking-widest text-white mb-6">
+          {{ section.settings.menu_2_title | default: 'CUSTOMER CARE' }}
+        </h3>
+        <ul class="footer-menu">
+          {%- for link in linklists[section.settings.menu_2].links -%}
+            <li class="mb-3"><a href="{{ link.url }}" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">{{ link.title }}</a></li>
+          {%- else -%}
+            <!-- Fallbacks -->
+            <li class="mb-3"><a href="/pages/shipping" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">Premium Global Shipping</a></li>
+            <li class="mb-3"><a href="/pages/returns" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">Hassle-Free Tailoring Returns</a></li>
+            <li class="mb-3"><a href="/pages/faq" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">Sizing Guide & FAQs</a></li>
+            <li class="mb-3"><a href="/pages/contact" class="footer-menu-link text-xs text-neutral-400 hover:text-white font-light block">Boutique Appointments</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <!-- Minimal Newsletter Column -->
+      <div class="footer-column footer-column--newsletter">
+        <h3 class="footer-title font-sans font-medium text-[11px] uppercase tracking-widest text-white mb-6">
+          GET EXCLUSIVE UPDATES
+        </h3>
+        <p class="footer-newsletter-desc font-sans text-xs text-neutral-400 mb-4 leading-relaxed font-light">
+          Sign up to get early alerts for bespoke capsule drops and styling lookbooks.
+        </p>
+        {%- form 'customer', class: 'footer-mini-newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="footer-field-wrapper flex">
+            <input type="email"
+                   name="contact[email]"
+                   class="footer-input border border-neutral-800 bg-neutral-900 text-white rounded-l text-xs p-3 w-full focus:outline-none focus:border-neutral-500"
+                   placeholder="Your email"
+                   required />
+            <button type="submit" class="footer-submit-btn bg-white hover:bg-neutral-200 text-black px-4 rounded-r font-sans text-xs uppercase tracking-widest font-medium transition-all" aria-label="Subscribe">
+              Join
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright & Security Icons Bar -->
+    <div class="footer-bottom flex flex-col md:flex-row justify-between items-center mt-16 pt-8 border-t border-neutral-900 text-neutral-500 text-[10px] tracking-widest font-light font-sans uppercase">
+      
+      <div class="copyright-statement mb-4 md:mb-0">
+        &copy; {{ 'now' | date: '%Y' }}, {{ shop.name | default: 'BAB - BE A BRAND' }} Luxury Ltd. All rights reserved.
+      </div>
+
+      <!-- Simulated or dynamic payment provider icons -->
+      {%- if section.settings.show_payment_icons -%}
+        <div class="payment-gateways flex space-x-3 opacity-40">
+          <svg width="24" height="16" viewBox="0 0 24 16" fill="currentColor"><rect width="24" height="16" rx="2" fill="white"></rect><path d="M4 11l1-6h1.5l-1 6H4zm4-6h1.5l.8 3.5L11.5 5h1.5l-1 6h-1.5L9.5 7.5 8.7 11H7.2L8 5z" fill="#000000"></path></svg>
+          <svg width="24" height="16" viewBox="0 0 24 16" fill="currentColor"><rect width="24" height="16" rx="2" fill="white"></rect><circle cx="9" cy="8" r="5" fill="#EB001B"></circle><circle cx="15" cy="8" r="5" fill="#F79E1B" fill-opacity="0.7"></circle></svg>
+          <svg width="24" height="16" viewBox="0 0 24 16" fill="currentColor"><rect width="24" height="16" rx="2" fill="white"></rect><path d="M18 10V6M16 8h4" stroke="#000000" stroke-width="1.2"></path><circle cx="10" cy="8" r="3" stroke="#000000" stroke-width="1.2" fill="none"></circle></svg>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</footer>
+
+{% style %}
+  .site-footer {
+    padding: 80px 0 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+    gap: 40px;
+  }
+  .footer-logo-text {
+    letter-spacing: 0.25em;
+    font-weight: 500;
+  }
+  .footer-brand-desc {
+    line-height: 1.8;
+  }
+  .footer-title {
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+  .footer-menu-link {
+    transition: color 300ms ease;
+  }
+  .footer-field-wrapper {
+    display: flex;
+    overflow: hidden;
+  }
+  .footer-input {
+    border: 1px solid #222;
+    background-color: #111;
+  }
+  .footer-bottom {
+    border-top: 1px solid #111;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 16px;
+  }
+  .social-icon-link {
+    color: #888;
+    transition: color 300ms ease;
+  }
+  .social-icon-link:hover {
+    color: #fff;
+  }
+  .mb-3 { margin-bottom: 12px; }
+
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+  }
+  @media (max-width: 640px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Footer Directory",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_text",
+      "label": "Brand Monogram text",
+      "default": "BAB"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_desc",
+      "label": "Brand Description text",
+      "default": "Designing tailored, quiet-luxury contemporary garments that empower you to represent yourself. Be your own brand."
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Quick Links Menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_title",
+      "label": "Quick Links Heading",
+      "default": "QUICK NAVIGATE"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Customer Care Menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_title",
+      "label": "Customer Care Heading",
+      "default": "CUSTOMER SERVICE"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_socials",
+      "label": "Show Social Media Channels",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show Payment Methods Row",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}
